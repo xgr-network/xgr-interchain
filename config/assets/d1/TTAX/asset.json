@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "kind": "asset-config",
+  "asset": "TTAX",
+  "name": "TestTokenAlpha",
+  "symbol": "TTAX",
+  "decimals": 18,
+  "canonical": {
+    "chain": "xgrchain",
+    "representation": "collateral",
+    "symbol": "TTAX",
+    "tokenAddress": "0xf480916f551fbe9863f679e569e619906c07c8fc"
+  },
+  "representations": [
+    {
+      "chain": "xgrchain",
+      "representation": "collateral",
+      "symbol": "TTAX",
+      "assetAddress": "0xf480916f551fbe9863f679e569e619906c07c8fc"
+    }
+  ],
+  "bridgeModel": "lock-mint-burn-unlock",
+  "assetId": "0xd1e319cede0747135c36213f2f88e4b385beb73efdc6c32165e3b75e506ac911",
+  "creation": {
+    "kind": "xgrchain-creator-v1",
+    "factory": "0x713c1ad65e0246520307e7c720d01b24a80f300c",
+    "operator": "0xf0dcd6aad6de2057c7e49e7d294b3736504d4316",
+    "ownerAddress": "0x1111111111111111111111111111111111111111",
+    "transactionHash": "0x27ae11c8c60479623c4ad2a54d550edc6ad74009e166322ca54a3811da189b01",
+    "blockNumber": 13848833,
+    "tokenRuntimeCodeHash": "0x9fb38bfa92d1a48f88b154fdb91f2583e303ea23c91b3bf9d7ab3dfc5117ae38",
+    "tokenType": "burnable",
+    "decimals": 18,
+    "maxSupplyBaseUnits": "1000000000000000000000000",
+    "minterAddress": "0x0000000000000000000000000000000000000000",
+    "permit": false
+  },
+  "notes": "Verified XGRChain original token. No XITA Interchain routes are configured or approved."
+}
