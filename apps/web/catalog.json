@@ -1259,6 +1259,184 @@
         "routeDeployments": [],
         "present": false
       }
+    },
+    "COMP": {
+      "metadata": {
+        "schemaVersion": 1,
+        "kind": "asset-config",
+        "asset": "COMP",
+        "name": "Compound",
+        "symbol": "COMP",
+        "decimals": 18,
+        "canonical": {
+          "chain": "arbitrum",
+          "representation": "collateral",
+          "symbol": "COMP",
+          "tokenAddress": "0x354a6da3fcde098f8389cad84b0182725c6c91de"
+        },
+        "representations": [
+          {
+            "chain": "arbitrum",
+            "representation": "collateral",
+            "symbol": "COMP",
+            "assetAddress": "0x354a6da3fcde098f8389cad84b0182725c6c91de"
+          },
+          {
+            "chain": "xgrchain",
+            "representation": "synthetic",
+            "symbol": "wCOMP",
+            "assetAddress": null
+          },
+          {
+            "chain": "base",
+            "representation": "synthetic",
+            "symbol": "wCOMP",
+            "assetAddress": null
+          },
+          {
+            "chain": "bsc",
+            "representation": "synthetic",
+            "symbol": "wCOMP",
+            "assetAddress": null
+          },
+          {
+            "chain": "optimism",
+            "representation": "synthetic",
+            "symbol": "wCOMP",
+            "assetAddress": null
+          },
+          {
+            "chain": "xdc",
+            "representation": "synthetic",
+            "symbol": "wCOMP",
+            "assetAddress": null
+          }
+        ],
+        "bridgeModel": "lock-mint-burn-unlock",
+        "assetId": "0x3356aecc0bd2d2e97e3967de2a558f1707d87205d67833f19ff36e840d5d8574",
+        "notes": "Public directory application; no route or deployment is active without independent safety verification."
+      },
+      "profile": {
+        "schemaVersion": 1,
+        "kind": "xeta-token-profile",
+        "asset": "COMP",
+        "slug": "compound",
+        "name": "Compound",
+        "shortDescription": "The Compound Governance Token is a governance token on the Compound Finance lending protocol, COMP allows the owner to delegate voting rights to the address of their choice; the owner’s wallet, another user, an application, or a DeFi expert. Anybody can participate in",
+        "description": "The Compound Governance Token is a governance token on the Compound Finance lending protocol, COMP allows the owner to delegate voting rights to the address of their choice; the owner’s wallet, another user, an application, or a DeFi expert. Anybody can participate in Compound governance by receiving delegation, without needing to own COMP. Anybody with 1% of COMP delegated to their address can propose a governance action; these are simple or complex sets of actions, such as adding support for a new asset, changing an asset’s collateral factor, changing a market’s interest rate model, or changing any other parameter or variable of the protocol that the current administrator can modify.",
+        "categories": [
+          "Decentralized Finance (DeFi)",
+          "Yield Farming",
+          "BNB Chain Ecosystem",
+          "Lending/Borrowing Protocols",
+          "Avalanche Ecosystem",
+          "Polygon Ecosystem",
+          "Near Protocol Ecosystem",
+          "Harmony Ecosystem"
+        ],
+        "tags": [],
+        "branding": {
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/10775/large/COMP.png?1696510737",
+          "bannerUrl": null
+        },
+        "links": {
+          "website": "https://www.compound.xyz/",
+          "explorer": "https://etherscan.io/token/0xc00e94cb662c3520282e6f5717214004a7f26888",
+          "github": "https://github.com/compound-finance/compound-protocol",
+          "docs": null,
+          "whitepaper": "https://compound.finance/documents/Compound.Whitepaper.pdf",
+          "x": "https://x.com/Compound_xyz",
+          "linkedin": null,
+          "telegram": null,
+          "discord": null
+        },
+        "market": {
+          "coingeckoId": "compound-governance-token",
+          "coinmarketcapId": null,
+          "priceSource": "coingecko"
+        },
+        "supply": {
+          "circulating": null,
+          "total": null,
+          "max": null
+        },
+        "verification": {
+          "status": "project-maintained",
+          "proof": null
+        }
+      },
+      "routes": {
+        "schemaVersion": 1,
+        "kind": "asset-routes",
+        "asset": "COMP",
+        "network": "mainnet",
+        "protocol": "XITA-v3.1.5",
+        "routingHub": "xgrchain",
+        "routes": [
+          {
+            "name": "arbitrum_to_xgr",
+            "sourceChain": "arbitrum",
+            "destinationChain": "xgrchain"
+          },
+          {
+            "name": "xgr_to_arbitrum",
+            "sourceChain": "xgrchain",
+            "destinationChain": "arbitrum"
+          },
+          {
+            "name": "base_to_xgr",
+            "sourceChain": "base",
+            "destinationChain": "xgrchain"
+          },
+          {
+            "name": "xgr_to_base",
+            "sourceChain": "xgrchain",
+            "destinationChain": "base"
+          },
+          {
+            "name": "bsc_to_xgr",
+            "sourceChain": "bsc",
+            "destinationChain": "xgrchain"
+          },
+          {
+            "name": "xgr_to_bsc",
+            "sourceChain": "xgrchain",
+            "destinationChain": "bsc"
+          },
+          {
+            "name": "optimism_to_xgr",
+            "sourceChain": "optimism",
+            "destinationChain": "xgrchain"
+          },
+          {
+            "name": "xgr_to_optimism",
+            "sourceChain": "xgrchain",
+            "destinationChain": "optimism"
+          },
+          {
+            "name": "xdc_to_xgr",
+            "sourceChain": "xdc",
+            "destinationChain": "xgrchain"
+          },
+          {
+            "name": "xgr_to_xdc",
+            "sourceChain": "xgrchain",
+            "destinationChain": "xdc"
+          }
+        ]
+      },
+      "deployment": {
+        "schemaVersion": 3,
+        "kind": "asset-deployment",
+        "network": "mainnet",
+        "asset": "COMP",
+        "assetId": "0x3356aecc0bd2d2e97e3967de2a558f1707d87205d67833f19ff36e840d5d8574",
+        "sourceManifest": "config/assets/33/COMP/asset.json",
+        "receiptPaths": [],
+        "representations": [],
+        "routeDeployments": [],
+        "present": false
+      }
     }
   },
   "infrastructure": {
