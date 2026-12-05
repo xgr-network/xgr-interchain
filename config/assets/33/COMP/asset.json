@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "kind": "asset-config",
+  "asset": "COMP",
+  "name": "Compound",
+  "symbol": "COMP",
+  "decimals": 18,
+  "canonical": {
+    "chain": "arbitrum",
+    "representation": "collateral",
+    "symbol": "COMP",
+    "tokenAddress": "0x354a6da3fcde098f8389cad84b0182725c6c91de"
+  },
+  "representations": [
+    {
+      "chain": "arbitrum",
+      "representation": "collateral",
+      "symbol": "COMP",
+      "assetAddress": "0x354a6da3fcde098f8389cad84b0182725c6c91de"
+    },
+    {
+      "chain": "xgrchain",
+      "representation": "synthetic",
+      "symbol": "wCOMP",
+      "assetAddress": null
+    },
+    {
+      "chain": "base",
+      "representation": "synthetic",
+      "symbol": "wCOMP",
+      "assetAddress": null
+    },
+    {
+      "chain": "bsc",
+      "representation": "synthetic",
+      "symbol": "wCOMP",
+      "assetAddress": null
+    },
+    {
+      "chain": "optimism",
+      "representation": "synthetic",
+      "symbol": "wCOMP",
+      "assetAddress": null
+    },
+    {
+      "chain": "xdc",
+      "representation": "synthetic",
+      "symbol": "wCOMP",
+      "assetAddress": null
+    }
+  ],
+  "bridgeModel": "lock-mint-burn-unlock",
+  "assetId": "0x3356aecc0bd2d2e97e3967de2a558f1707d87205d67833f19ff36e840d5d8574",
+  "notes": "Public directory application; no route or deployment is active without independent safety verification."
+}
