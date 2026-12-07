@@ -39,3 +39,19 @@ test("CoinGecko fetch verifies the upstream JSON and fails closed on provider er
  await assert.rejects(verifyCoinGecko(app,{fetcher:async()=>({ok:false,status:429}),catalog}),/HTTP 429/);
  await assert.rejects(verifyCoinGecko({...app,canonicalChain:"xgrchain"},{fetcher:async()=>{throw Error("must never fetch")},catalog}),/unsupported/);
 });
+
+
+test("new collateral requires a matching primary platform; identity alone does not establish origin",()=>{
+ const selected={...coin,asset_platform_id:"base"};
+ assert.equal(assertCoinGeckoIdentity(app,selected,{catalog,requirePrimaryPlatform:true}).platform,"base");
+ for(const asset_platform_id of ["ethereum",null,undefined]){
+  const record={...coin,asset_platform_id};
+  assert.equal(assertCoinGeckoIdentity(app,record,{catalog}).platform,"base");
+  assert.throws(()=>assertCoinGeckoIdentity(app,record,{catalog,requirePrimaryPlatform:true}),/primary platform/);
+ }
+});
+test("live CoinGecko verifier forwards the collateral review gate",async()=>{
+ const fetcher=async()=>({ok:true,headers:{get:()=>null},text:async()=>JSON.stringify({...coin,asset_platform_id:"ethereum"})});
+ await assert.rejects(verifyCoinGecko(app,{fetcher,catalog,requirePrimaryPlatform:true}),/primary platform/);
+ assert.equal((await verifyCoinGecko(app,{fetcher,catalog})).platform,"base");
+});

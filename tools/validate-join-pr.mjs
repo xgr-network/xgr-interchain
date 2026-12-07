@@ -71,9 +71,11 @@ export async function validateJoinChanges(paths,{read=(p)=>JSON.parse(readFileSy
       String(proof.minterAddress||"").toLowerCase()!==settings.minterAddress)
     throw Error("XGR creator receipt differs from public Join manifest");
   }else{
+   if(profile.verification?.status!=="independently-reviewed"||profile.verification?.proof!==null)
+    throw Error("Public Join profile must not assert unproved project maintenance");
    proof=await check({coingeckoId:profile.market.coingeckoId,
     canonicalChain:asset.canonical.chain,canonicalAddress:asset.canonical.tokenAddress,
-    symbol:asset.symbol,decimals:asset.decimals},{catalog});
+    symbol:asset.symbol,decimals:asset.decimals},{catalog,requirePrimaryPlatform:true});
   }
   verified.push({symbol:asset.symbol,proof});
  }
