@@ -133,7 +133,9 @@ export function buildManifestBundle(raw,catalog,{preview=false}={}){
   links:{website:a.website,...a.links},
   market:{coingeckoId:a.coingeckoId,coinmarketcapId:null,priceSource:a.priceSource},
   supply:{circulating:null,total:null,max:null},
-  verification:{status:"project-maintained",proof:null}};
+  // Self-reported applicant roles do not prove project authority. This draft
+  // becomes independently reviewed only through CI and maintainer acceptance.
+  verification:{status:"independently-reviewed",proof:null}};
  const routeConfig={schemaVersion:1,kind:"asset-routes",asset:key,network:"mainnet",
   protocol:"XITA-v3.1.5",routingHub:"xgrchain",routes};
  const deployment={schemaVersion:3,kind:"asset-deployment",network:"mainnet",asset:key,assetId,

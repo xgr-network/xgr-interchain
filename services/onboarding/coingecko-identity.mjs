@@ -11,7 +11,7 @@ export function verifiedAssetPlatform(catalog,chain){
 const ADDR=/^0x[0-9a-fA-F]{40}$/;
 const ID=/^[a-z0-9][a-z0-9-]{0,99}$/;
 function reject(reason){throw new Error("CoinGecko identity check: "+reason);}
-export function assertCoinGeckoIdentity(input,coin,{catalog}={}){
+export function assertCoinGeckoIdentity(input,coin,{catalog,requirePrimaryPlatform=false}={}){
   if(!input||!ID.test(input.coingeckoId||""))reject("valid coin ID required");
   const platform=verifiedAssetPlatform(catalog,input.canonicalChain);
   if(!platform)reject("the original blockchain is not yet supported by CoinGecko contract verification");
@@ -30,9 +30,14 @@ export function assertCoinGeckoIdentity(input,coin,{catalog}={}){
   const d=coin.detail_platforms?.[platform]?.decimal_place;
   if(d!==null&&d!==undefined&&Number.isInteger(d)&&d!==input.decimals)
     reject("decimals differ from CoinGecko");
+  // Primary platform is only a conservative screening signal, not proof of
+  // issuance or the absence of an upstream bridge. Identity-only lookups
+  // remain usable for drafts; newly admitted collateral must pass this gate.
+  if(requirePrimaryPlatform&&coin.asset_platform_id!==platform)
+    reject("selected collateral is not on CoinGecko's primary platform; original issuance or upstream bridge requires separate review");
   return {coingeckoId:coin.id,platform,address:verifiedAddress.toLowerCase(),symbol:coin.symbol.toUpperCase(),checkedAt:new Date().toISOString()};
 }
-export async function verifyCoinGecko(input,{fetcher=fetch,apiKey=process.env.XITA_COINGECKO_API_KEY,catalog}={}){
+export async function verifyCoinGecko(input,{fetcher=fetch,apiKey=process.env.XITA_COINGECKO_API_KEY,catalog,requirePrimaryPlatform=false}={}){
   // Ensure an unsupported chain/invalid ID never even sends a network request.
   if(!ID.test(input?.coingeckoId||""))reject("valid coin ID required");
   if(!verifiedAssetPlatform(catalog,input.canonicalChain))reject("unsupported or undeployed canonical chain");
@@ -48,5 +53,5 @@ export async function verifyCoinGecko(input,{fetcher=fetch,apiKey=process.env.XI
   let coin;
   try{const body=await response.text();if(body.length>1000000)reject("CoinGecko payload too large");coin=JSON.parse(body);}
   catch{reject("invalid CoinGecko JSON");}
-  return assertCoinGeckoIdentity(input,coin,{catalog});
+  return assertCoinGeckoIdentity(input,coin,{catalog,requirePrimaryPlatform});
 }

@@ -1,0 +1,7 @@
+# XITA Join collateral review
+
+A public application is a draft, not a deployment or an endorsement by the token project. Self-reported applicant roles and verified email addresses are not evidence of project authority. Public external-token applications use the existing independently-reviewed status; publication follows maintainer review and successful CI. XGR Creator receipt verification remains a separate path.
+
+CoinGecko contract/platform matching proves a listed token identity, not original issuance, solvency, or independence from an upstream bridge. New external Join manifests must additionally match CoinGecko's primary asset platform. Missing or different primary platform blocks admission through the normal Join path. A match is necessary, not sufficient: maintainers must verify the issuer's original contract and issuance chain, mint/burn and upgrade authorities, and whether redemption depends on another bridge. Record supporting evidence in the PR before approval. Do not select an arbitrary deployed representation simply because the actual issuance chain is unavailable.
+
+Bridged collateral is not automatically admitted. Any future exception requires an explicit separately reviewed policy and evidence of the upstream bridge, redemption and trust assumptions; do not bypass CI or relabel a bridged token as an original. No exception is enabled by this change. A successful Join does not create verified deployment receipts or enable live transfers. Existing accepted asset manifests and Creator-only registrations are unchanged.

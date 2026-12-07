@@ -115,3 +115,13 @@ test("uploaded logo is rejected even when an HTTPS URL is provided",()=>{
  assert.equal(bundle.logo,undefined);
  assert.equal(JSON.stringify(bundle.files).includes("pictures/tokens/"),false);
 });
+
+
+test("public Join proposals never claim project maintenance from a self-reported role",()=>{
+ for(const applicantRole of ["founder","core-team","authorized-representative","holder","community","other"]){
+  const b=buildManifestBundle({...application,applicantRole},catalog);
+  const profile=JSON.parse(b.files[Object.keys(b.files).find(p=>p.endsWith("/metadata.json"))]);
+  assert.deepEqual(profile.verification,{status:"independently-reviewed",proof:null});
+  assert.deepEqual(JSON.parse(b.files["apps/web/catalog.json"]).assets.EXMP.profile.verification,profile.verification);
+ }
+});

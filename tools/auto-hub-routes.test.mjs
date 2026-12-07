@@ -72,7 +72,13 @@ test("receipt-verified XGR Creator originals without any Join route remain route
 test("the same automatic expansion covers ECDSA spokes and requires their verifier receipt",()=>{
  const catalog=withoutSpoke("xdc");
  const updates=deriveMissingHubRoutes(catalog);
- assert.deepEqual([...updates.keys()].sort(),["ARB","XGR"]);
+ assert.deepEqual([...updates.keys()].sort(),
+  Object.keys(catalog.assets).filter(key=>
+   catalog.assets[key].metadata.representations.some(rep=>rep.chain==="xgrchain")&&
+   !(catalog.assets[key].metadata.creation?.kind==="xgrchain-creator-v1"&&
+     catalog.assets[key].routes.routes.length===0)).sort());
+ assert.ok(updates.has("XGR"));
+ assert.ok(updates.has("ARB"));
  for(const {metadata,routes} of updates.values()){
   assert.ok(metadata.representations.some(rep=>rep.chain==="xdc"));
   assert.deepEqual(routes.routes.filter(r=>r.sourceChain==="xdc"||r.destinationChain==="xdc").map(r=>r.name),

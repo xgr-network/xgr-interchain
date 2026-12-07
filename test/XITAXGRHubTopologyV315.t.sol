@@ -85,11 +85,14 @@ contract XITAXGRHubTopologyV315Test is Test {
             new MockLocalGovernanceRegistry(uint32(POLYGON));
         XITATopologyMailboxMock mailbox =
             new XITATopologyMailboxMock(uint32(POLYGON));
+        XETANativeRouterDeployer nativeDeployer = new XETANativeRouterDeployer();
+        XETASyntheticRouterDeployer syntheticDeployer = new XETASyntheticRouterDeployer();
+        XETACollateralRouterDeployer collateralDeployer = new XETACollateralRouterDeployer();
         vm.expectRevert(XETATokenFactoryV315.InvalidConfiguration.selector);
         new XETATokenFactoryV315(
             HUB, uint32(POLYGON), address(validators),
             address(mailbox), address(mailbox), address(mailbox), 100,
-            address(new XETANativeRouterDeployer()), address(new XETASyntheticRouterDeployer()), address(new XETACollateralRouterDeployer())
+            address(nativeDeployer), address(syntheticDeployer), address(collateralDeployer)
         );
     }
 
