@@ -218,4 +218,5 @@ jobs:
           name: xita-universe-3d-preview
           path: artifacts/universe.png
           if-no-files-found: error
+          retention-days: 3
 
