@@ -75,8 +75,8 @@ jobs:
           
           async function listCandidates() {
             const candidates = new Map();
-            let url = base + "?name=" + encodeURIComponent(artifactName) + "&per_page=100";
-            while (url) {
+            for (let page = 1; page <= 100; page++) {
+              const url = base + "?name=" + encodeURIComponent(artifactName) + "&per_page=100&page=" + page;
               const response = await request("GET", url);
               const data = await response.json();
               for (const artifact of data.artifacts) {
@@ -84,10 +84,9 @@ jobs:
                   candidates.set(artifact.id, artifact);
                 }
               }
-              url = response.headers.get("link")?.match(/<([^>]+)>;\s*rel="next"/)?.[1];
-              if (url && !url.startsWith(base + "?")) throw new Error("Unexpected pagination URL");
+              if (data.artifacts.length < 100) return [...candidates.values()];
             }
-            return [...candidates.values()];
+            throw new Error("Too many artifact listing pages");
           }
           
           const candidates = await listCandidates();
