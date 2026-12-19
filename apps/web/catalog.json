@@ -1259,6 +1259,184 @@
         "routeDeployments": [],
         "present": false
       }
+    },
+    "LINK": {
+      "metadata": {
+        "schemaVersion": 1,
+        "kind": "asset-config",
+        "asset": "LINK",
+        "name": "Chainlink",
+        "symbol": "LINK",
+        "decimals": 18,
+        "canonical": {
+          "chain": "arbitrum",
+          "representation": "collateral",
+          "symbol": "LINK",
+          "tokenAddress": "0xf97f4df75117a78c1a5a0dbb814af92458539fb4"
+        },
+        "representations": [
+          {
+            "chain": "arbitrum",
+            "representation": "collateral",
+            "symbol": "LINK",
+            "assetAddress": "0xf97f4df75117a78c1a5a0dbb814af92458539fb4"
+          },
+          {
+            "chain": "xgrchain",
+            "representation": "synthetic",
+            "symbol": "wLINK",
+            "assetAddress": null
+          },
+          {
+            "chain": "base",
+            "representation": "synthetic",
+            "symbol": "wLINK",
+            "assetAddress": null
+          },
+          {
+            "chain": "bsc",
+            "representation": "synthetic",
+            "symbol": "wLINK",
+            "assetAddress": null
+          },
+          {
+            "chain": "optimism",
+            "representation": "synthetic",
+            "symbol": "wLINK",
+            "assetAddress": null
+          },
+          {
+            "chain": "xdc",
+            "representation": "synthetic",
+            "symbol": "wLINK",
+            "assetAddress": null
+          }
+        ],
+        "bridgeModel": "lock-mint-burn-unlock",
+        "assetId": "0x72c38a137b7e13efbf127f8a98ce2672f2a0c419caaed7be788ac47236fcee65",
+        "notes": "Public directory application; no route or deployment is active without independent safety verification."
+      },
+      "profile": {
+        "schemaVersion": 1,
+        "kind": "xeta-token-profile",
+        "asset": "LINK",
+        "slug": "chainlink",
+        "name": "Chainlink",
+        "shortDescription": "Chainlink is the industry-standard decentralized oracle network that solves the \"oracle problem\" by connecting smart contracts with real-world data. Blockchains cannot access external information on their own, so Chainlink acts as a secure bridge, enabling smart",
+        "description": "Chainlink is the industry-standard decentralized oracle network that solves the \"oracle problem\" by connecting smart contracts with real-world data. Blockchains cannot access external information on their own, so Chainlink acts as a secure bridge, enabling smart contracts to react to real-world events using verified, tamper-proof data. It is widely considered one of the first decentralized oracle networks and is the market leader in bringing off-chain data on-chain. The platform operates through a decentralized network of nodes that fetch, validate, and deliver data to smart contracts. When a contract requests information like a stock price, a committee of independent nodes retrieves and aggregates the data to reach consensus, then delivers a single trustworthy answer. Chainlink offers a suite of services including Data Feeds for asset prices, CCIP for cross-chain token transfers and messaging, Automation for triggering smart contract functions, and Proof of Reserve for verifying asset collateralization. Chainlink has established itself as critical infrastructure for both DeFi and institutional adoption, with partnerships including Swift, Euroclear, Mastercard, UBS, ANZ, Fidelity International, and J.P. Morgan. Its institutional products include the Chainlink Runtime Environment for tokenized asset workflows, Confidential Compute for privacy-preserving computation, and the Automated Compliance Engine for embedding regulatory rules into smart contracts. The LINK token is the native asset used to pay node operators for services, fund subscription accounts, and incentivize network security through staking. Node operators stake LINK as collateral, which can be slashed if they provide inaccurate data. Chainlink was co-founded in 2017 by Sergey Nazarov and Steve Ellis, who co-authored the white paper with Ari Juels, and raised $32 million in its September 2017 ICO.",
+        "categories": [
+          "Infrastructure",
+          "Decentralized Finance (DeFi)",
+          "Oracle",
+          "BNB Chain Ecosystem",
+          "Solana Ecosystem",
+          "Avalanche Ecosystem",
+          "Polygon Ecosystem",
+          "Near Protocol Ecosystem"
+        ],
+        "tags": [],
+        "branding": {
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/877/large/Chainlink_Logo_500.png?1760023405",
+          "bannerUrl": null
+        },
+        "links": {
+          "website": "https://chain.link/",
+          "explorer": "https://etherscan.io/token/0x514910771af9ca656af840dff83e8264ecf986ca",
+          "github": "https://github.com/smartcontractkit/chainlink",
+          "docs": null,
+          "whitepaper": "https://research.chain.link/whitepaper-v2.pdf",
+          "x": "https://x.com/chainlink",
+          "linkedin": null,
+          "telegram": "https://t.me/chainlinkofficial",
+          "discord": null
+        },
+        "market": {
+          "coingeckoId": "chainlink",
+          "coinmarketcapId": null,
+          "priceSource": "coingecko"
+        },
+        "supply": {
+          "circulating": null,
+          "total": null,
+          "max": null
+        },
+        "verification": {
+          "status": "project-maintained",
+          "proof": null
+        }
+      },
+      "routes": {
+        "schemaVersion": 1,
+        "kind": "asset-routes",
+        "asset": "LINK",
+        "network": "mainnet",
+        "protocol": "XITA-v3.1.5",
+        "routingHub": "xgrchain",
+        "routes": [
+          {
+            "name": "arbitrum_to_xgr",
+            "sourceChain": "arbitrum",
+            "destinationChain": "xgrchain"
+          },
+          {
+            "name": "xgr_to_arbitrum",
+            "sourceChain": "xgrchain",
+            "destinationChain": "arbitrum"
+          },
+          {
+            "name": "base_to_xgr",
+            "sourceChain": "base",
+            "destinationChain": "xgrchain"
+          },
+          {
+            "name": "xgr_to_base",
+            "sourceChain": "xgrchain",
+            "destinationChain": "base"
+          },
+          {
+            "name": "bsc_to_xgr",
+            "sourceChain": "bsc",
+            "destinationChain": "xgrchain"
+          },
+          {
+            "name": "xgr_to_bsc",
+            "sourceChain": "xgrchain",
+            "destinationChain": "bsc"
+          },
+          {
+            "name": "optimism_to_xgr",
+            "sourceChain": "optimism",
+            "destinationChain": "xgrchain"
+          },
+          {
+            "name": "xgr_to_optimism",
+            "sourceChain": "xgrchain",
+            "destinationChain": "optimism"
+          },
+          {
+            "name": "xdc_to_xgr",
+            "sourceChain": "xdc",
+            "destinationChain": "xgrchain"
+          },
+          {
+            "name": "xgr_to_xdc",
+            "sourceChain": "xgrchain",
+            "destinationChain": "xdc"
+          }
+        ]
+      },
+      "deployment": {
+        "schemaVersion": 3,
+        "kind": "asset-deployment",
+        "network": "mainnet",
+        "asset": "LINK",
+        "assetId": "0x72c38a137b7e13efbf127f8a98ce2672f2a0c419caaed7be788ac47236fcee65",
+        "sourceManifest": "config/assets/72/LINK/asset.json",
+        "receiptPaths": [],
+        "representations": [],
+        "routeDeployments": [],
+        "present": false
+      }
     }
   },
   "infrastructure": {

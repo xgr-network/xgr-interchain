@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "kind": "asset-config",
+  "asset": "LINK",
+  "name": "Chainlink",
+  "symbol": "LINK",
+  "decimals": 18,
+  "canonical": {
+    "chain": "arbitrum",
+    "representation": "collateral",
+    "symbol": "LINK",
+    "tokenAddress": "0xf97f4df75117a78c1a5a0dbb814af92458539fb4"
+  },
+  "representations": [
+    {
+      "chain": "arbitrum",
+      "representation": "collateral",
+      "symbol": "LINK",
+      "assetAddress": "0xf97f4df75117a78c1a5a0dbb814af92458539fb4"
+    },
+    {
+      "chain": "xgrchain",
+      "representation": "synthetic",
+      "symbol": "wLINK",
+      "assetAddress": null
+    },
+    {
+      "chain": "base",
+      "representation": "synthetic",
+      "symbol": "wLINK",
+      "assetAddress": null
+    },
+    {
+      "chain": "bsc",
+      "representation": "synthetic",
+      "symbol": "wLINK",
+      "assetAddress": null
+    },
+    {
+      "chain": "optimism",
+      "representation": "synthetic",
+      "symbol": "wLINK",
+      "assetAddress": null
+    },
+    {
+      "chain": "xdc",
+      "representation": "synthetic",
+      "symbol": "wLINK",
+      "assetAddress": null
+    }
+  ],
+  "bridgeModel": "lock-mint-burn-unlock",
+  "assetId": "0x72c38a137b7e13efbf127f8a98ce2672f2a0c419caaed7be788ac47236fcee65",
+  "notes": "Public directory application; no route or deployment is active without independent safety verification."
+}
