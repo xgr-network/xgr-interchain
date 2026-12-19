@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "xeta-token-profile",
+  "asset": "UNI",
+  "slug": "uniswap",
+  "name": "Uniswap",
+  "shortDescription": "UNI is the governance token for Uniswap, an Automated Market Marker DEX on the Ethereum blockchain. The UNI token allows token holders to participate in the governance of the protocol. Key decisions such as usage of the treasury or future upgrades can be decided",
+  "description": "UNI is the governance token for Uniswap, an Automated Market Marker DEX on the Ethereum blockchain. The UNI token allows token holders to participate in the governance of the protocol. Key decisions such as usage of the treasury or future upgrades can be decided through a governance vote.",
+  "categories": [
+    "Decentralized Exchange (DEX)",
+    "Exchange-based Tokens",
+    "Decentralized Finance (DeFi)",
+    "Yield Farming",
+    "Automated Market Maker (AMM)",
+    "BNB Chain Ecosystem",
+    "Avalanche Ecosystem",
+    "Polygon Ecosystem"
+  ],
+  "tags": [],
+  "branding": {
+    "logoUrl": "https://coin-images.coingecko.com/coins/images/12504/large/uniswap-logo.png?1720676669",
+    "bannerUrl": null
+  },
+  "links": {
+    "website": "https://uniswap.org/",
+    "explorer": "https://etherscan.io/token/0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+    "github": "https://github.com/Uniswap/uniswap-v3-core",
+    "docs": null,
+    "whitepaper": "https://blog.uniswap.org/uni",
+    "x": "https://x.com/Uniswap",
+    "linkedin": null,
+    "telegram": null,
+    "discord": "https://discord.gg/FCfyBSbCU5"
+  },
+  "market": {
+    "coingeckoId": "uniswap",
+    "coinmarketcapId": null,
+    "priceSource": "coingecko"
+  },
+  "supply": {
+    "circulating": null,
+    "total": null,
+    "max": null
+  },
+  "verification": {
+    "status": "project-maintained",
+    "proof": null
+  }
+}

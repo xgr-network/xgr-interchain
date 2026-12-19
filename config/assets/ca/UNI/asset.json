@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "kind": "asset-config",
+  "asset": "UNI",
+  "name": "Uniswap",
+  "symbol": "UNI",
+  "decimals": 18,
+  "canonical": {
+    "chain": "arbitrum",
+    "representation": "collateral",
+    "symbol": "UNI",
+    "tokenAddress": "0xfa7f8980b0f1e64a2062791cc3b0871572f1f7f0"
+  },
+  "representations": [
+    {
+      "chain": "arbitrum",
+      "representation": "collateral",
+      "symbol": "UNI",
+      "assetAddress": "0xfa7f8980b0f1e64a2062791cc3b0871572f1f7f0"
+    },
+    {
+      "chain": "xgrchain",
+      "representation": "synthetic",
+      "symbol": "wUNI",
+      "assetAddress": null
+    },
+    {
+      "chain": "base",
+      "representation": "synthetic",
+      "symbol": "wUNI",
+      "assetAddress": null
+    },
+    {
+      "chain": "bsc",
+      "representation": "synthetic",
+      "symbol": "wUNI",
+      "assetAddress": null
+    },
+    {
+      "chain": "optimism",
+      "representation": "synthetic",
+      "symbol": "wUNI",
+      "assetAddress": null
+    },
+    {
+      "chain": "xdc",
+      "representation": "synthetic",
+      "symbol": "wUNI",
+      "assetAddress": null
+    }
+  ],
+  "bridgeModel": "lock-mint-burn-unlock",
+  "assetId": "0xca357d8d44499ca4552242b3f1dd9f3ca20cfdcab00cfa0515e8b5bd9c6b5759",
+  "notes": "Public directory application; no route or deployment is active without independent safety verification."
+}
