@@ -29,7 +29,7 @@ export async function validateJoinChanges(paths,{read=(p)=>JSON.parse(readFileSy
     routes?.kind!=="asset-routes"||asset.symbol!==profile.asset||asset.symbol!==routes.asset)
     throw Error("Inconsistent XITA onboarding manifests: "+folder);
   if(!asset.canonical?.chain||!asset.canonical?.tokenAddress)
-    throw Error("Missing original-chain contract: "+folder);
+    throw Error("Missing selected-chain contract: "+folder);
   const creator=asset.canonical.chain==="xgrchain";
   if(creator ? (asset.creation?.kind!=="xgrchain-creator-v1"||profile.market?.priceSource!=="none"||
     profile.market.coingeckoId!==null||!/^0x[0-9a-f]{64}$/i.test(asset.creation?.transactionHash||"")) :
@@ -75,7 +75,7 @@ export async function validateJoinChanges(paths,{read=(p)=>JSON.parse(readFileSy
     throw Error("Public Join profile must not assert unproved project maintenance");
    proof=await check({coingeckoId:profile.market.coingeckoId,
     canonicalChain:asset.canonical.chain,canonicalAddress:asset.canonical.tokenAddress,
-    symbol:asset.symbol,decimals:asset.decimals},{catalog,requirePrimaryPlatform:true});
+    symbol:asset.symbol,decimals:asset.decimals},{catalog});
   }
   verified.push({symbol:asset.symbol,proof});
  }

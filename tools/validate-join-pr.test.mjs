@@ -33,7 +33,6 @@ test("Join CI revalidates new CoinGecko ERC-20 against deployed chain inventory"
  const done=await validateJoinChanges(changed,{
   read:p=>configs[p],check:async(input,context)=>{
    inventory=context?.catalog;
-   assert.equal(context?.requirePrimaryPlatform,true);
    assert.equal(input.canonicalChain,"base");
    assert.equal(input.canonicalAddress,address);
    return {platform:"base"};
