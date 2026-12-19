@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "kind": "xeta-token-profile",
+  "asset": "TTAX",
+  "slug": "testtokenalpha",
+  "name": "TestTokenAlpha",
+  "shortDescription": "A harmless test token used for security validation only",
+  "description": "This is a harmless description used solely to validate the creator registration flow of the XITA platform. It contains no operational value.",
+  "categories": [
+    "DeFi"
+  ],
+  "tags": [],
+  "branding": {
+    "logoUrl": "https://xita.xgr.network/token-logos/83e484b3fc02b5938603b6ce0f4de4ac180f8e3b975761a68c7ff8723760aa5d.png",
+    "bannerUrl": null
+  },
+  "links": {
+    "website": "https://example.com/",
+    "explorer": null,
+    "github": null,
+    "docs": null,
+    "whitepaper": null,
+    "x": null,
+    "linkedin": null,
+    "telegram": null,
+    "discord": null
+  },
+  "market": {
+    "coingeckoId": null,
+    "coinmarketcapId": null,
+    "priceSource": "none"
+  },
+  "supply": {
+    "circulating": null,
+    "total": "1000000000000000000000000",
+    "max": "1000000000000000000000000"
+  },
+  "verification": {
+    "status": "project-maintained",
+    "proof": "0x27ae11c8c60479623c4ad2a54d550edc6ad74009e166322ca54a3811da189b01"
+  }
+}
